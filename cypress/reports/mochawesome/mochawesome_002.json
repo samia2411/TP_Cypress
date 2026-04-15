@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-14T19:40:32.187Z",
+    "end": "2026-04-14T19:40:48.402Z",
+    "duration": 16215,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "4c0331f7-d3bc-4a2c-b087-6fd7f5b44ee1",
+      "title": "",
+      "fullFile": "cypress\\e2e\\loginPom.cy.js",
+      "file": "cypress\\e2e\\loginPom.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "9e10882c-1185-4f73-a127-e42b0e7cd3fc",
+          "title": "sínscrire au site Glowria ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "login valide",
+              "fullTitle": "sínscrire au site Glowria  login valide",
+              "timedOut": null,
+              "duration": 9250,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\n_LoginPage.default.saisirEmail(\"samia@gmail.com\");\n_LoginPage.default.saisirPassword(\"Samia123@\");\n_LoginPage.default.clickLogin(), cy.url().should(\"include\", 'https://glowria.com/');\n//clicker sur profil pour verifier si je suis sur mon profil\ncy.get('#myaccount').click();\n//redirection vers le dashboard du profil\ncy.url().should(\"include\", '/account/dashboard');",
+              "err": {},
+              "uuid": "0fcb62af-95cb-41cb-8392-0b58dd80d224",
+              "parentUUID": "9e10882c-1185-4f73-a127-e42b0e7cd3fc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "login invalide",
+              "fullTitle": "sínscrire au site Glowria  login invalide",
+              "timedOut": null,
+              "duration": 3357,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\n_LoginPage.default.saisirEmail(\"samia@gmail.com\");\n_LoginPage.default.saisirPassword(\"Samia123\");\n_LoginPage.default.clickLogin(), _LoginPage.default.mesageErreur().should('be.visible'); //.and('contain', 'Email ou mot Les identifiants ne sont pas corrects')",
+              "err": {},
+              "uuid": "9f555e50-4290-4613-a229-288c6949ab42",
+              "parentUUID": "9e10882c-1185-4f73-a127-e42b0e7cd3fc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "0fcb62af-95cb-41cb-8392-0b58dd80d224",
+            "9f555e50-4290-4613-a229-288c6949ab42"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12607,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

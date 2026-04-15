@@ -1,0 +1,201 @@
+{
+  "stats": {
+    "suites": 2,
+    "tests": 4,
+    "passes": 4,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 4,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2026-04-14T19:28:42.871Z",
+    "end": "2026-04-14T19:29:13.405Z",
+    "duration": 30534
+  },
+  "results": [
+    {
+      "uuid": "f1c490ef-3436-4509-be7c-632d68f1890d",
+      "title": "",
+      "fullFile": "cypress\\e2e\\signUpPom.cy.js",
+      "file": "cypress\\e2e\\signUpPom.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "f9e75ada-276c-44d3-9bec-20c044a78b24",
+          "title": "sínscrire au site Glowria ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "inscrption valide",
+              "fullTitle": "sínscrire au site Glowria  inscrption valide",
+              "timedOut": null,
+              "duration": 10086,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\nlet random = Math.floor(Math.random() * 204);\nlet mail = \"samiaaa\" + random + \"@gmail.com\";\nlet password = \"Sami@\" + random + \"A1\";\n_signUpPage.default.SaisirMail(mail);\n_signUpPage.default.Sinscrire();\ncy.url().should(\"include\", '/signup');\n//remplir le formulaire dscription\n_signUpPage.default.SaisirPrenom('samia');\n_signUpPage.default.SaisirNom('bouzef');\n_signUpPage.default.confirmerMail(mail);\n_signUpPage.default.SaisirPassword(password);\n_signUpPage.default.SaisirDateNaiss(\"19011999\");\n_signUpPage.default.cocherBox().should('be.checked');\n_signUpPage.default.clickinscriptionFnial().should('not.be.disabled').click();\n///apres la connexion il me rederige vers  la page https://glowria.com/ mais je dois vérifier le profil \ncy.url().should(\"include\", 'https://glowria.com/');\n//clicker sur profil pour verifier que l'inscription est reussie\ncy.get('#myaccount').click();\n//redirection vers le dashboard du profil\ncy.url().should(\"include\", '/account/dashboard');",
+              "err": {},
+              "uuid": "3a6aa3c4-db88-426e-b3e2-7198912460d7",
+              "parentUUID": "f9e75ada-276c-44d3-9bec-20c044a78b24",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "inscription invalide",
+              "fullTitle": "sínscrire au site Glowria  inscription invalide",
+              "timedOut": null,
+              "duration": 1954,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\n_signUpPage.default.SaisirMail(\"samia@gmail.com\");\n_signUpPage.default.Sinscrire();\n_signUpPage.default.messageErreur().should('be.visible');",
+              "err": {},
+              "uuid": "f4047db5-4674-49a0-a887-86ed6e0d8962",
+              "parentUUID": "f9e75ada-276c-44d3-9bec-20c044a78b24",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "3a6aa3c4-db88-426e-b3e2-7198912460d7",
+            "f4047db5-4674-49a0-a887-86ed6e0d8962"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 12040,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "fc775848-b9e4-4622-ae03-d98c67dd6b4c",
+      "title": "",
+      "fullFile": "cypress\\e2e\\loginPom.cy.js",
+      "file": "cypress\\e2e\\loginPom.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "ff4f63e7-67c6-4d3f-97a1-96b3eb7fc2dc",
+          "title": "sínscrire au site Glowria ",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "login valide",
+              "fullTitle": "sínscrire au site Glowria  login valide",
+              "timedOut": null,
+              "duration": 7793,
+              "state": "passed",
+              "speed": "medium",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\n_LoginPage.default.saisirEmail(\"samia@gmail.com\");\n_LoginPage.default.saisirPassword(\"Samia123@\");\n_LoginPage.default.clickLogin(), cy.url().should(\"include\", 'https://glowria.com/');\n//clicker sur profil pour verifier si je suis sur mon profil\ncy.get('#myaccount').click();\n//redirection vers le dashboard du profil\ncy.url().should(\"include\", '/account/dashboard');",
+              "err": {},
+              "uuid": "58592d6b-861c-4d71-bbb6-977a4bfd79eb",
+              "parentUUID": "ff4f63e7-67c6-4d3f-97a1-96b3eb7fc2dc",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "login invalide",
+              "fullTitle": "sínscrire au site Glowria  login invalide",
+              "timedOut": null,
+              "duration": 3119,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "_signUpPage.default.clickIcon();\n_LoginPage.default.saisirEmail(\"samia@gmail.com\");\n_LoginPage.default.saisirPassword(\"Samia123\");\n_LoginPage.default.clickLogin(), _LoginPage.default.mesageErreur().should('be.visible'); //.and('contain', 'Email ou mot Les identifiants ne sont pas corrects')",
+              "err": {},
+              "uuid": "25233e7f-9793-4110-921e-10f19a38d140",
+              "parentUUID": "ff4f63e7-67c6-4d3f-97a1-96b3eb7fc2dc",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "58592d6b-861c-4d71-bbb6-977a4bfd79eb",
+            "25233e7f-9793-4110-921e-10f19a38d140"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 10912,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mochawesome",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}
